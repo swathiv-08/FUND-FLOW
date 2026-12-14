@@ -1,0 +1,517 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>FundFlow</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background: #eaf5ff;
+    margin: 0;
+    color: #173f63;
+}
+
+header {
+    background: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.logo {
+    font-family: Georgia;
+    font-size: 32px;
+    color: #1261a0;
+}
+
+.logo span {
+    color: #7b4bc4;
+}
+
+nav {
+    background: #d8eaff;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: #1261a0;
+    font-weight: bold;
+}
+
+.container {
+    width: 85%;
+    margin: 25px auto;
+}
+
+.box {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #397fbd;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #245d91;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #d8eaff;
+}
+
+.result {
+    background: #f0f7ff;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+}
+
+@media(max-width:600px) {
+    .container {
+        width: 92%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo">Fund<span>Flow</span></h1>
+    <p>Smart Personal Finance Management</p>
+</header>
+
+<nav>
+    <a href="#expense">Expenses</a>
+    <a href="#analysis">Spending Analysis</a>
+    <a href="#savings">Savings Goals</a>
+</nav>
+
+<div class="container">
+
+<!-- INCOME AND EXPENSE -->
+
+<section class="box" id="expense">
+
+    <h2>Income & Expense Entry</h2>
+
+    <input type="number" id="income"
+    placeholder="Monthly Income">
+
+    <button onclick="saveIncome()">Save Income</button>
+
+    <input type="number" id="amount"
+    placeholder="Expense Amount">
+
+    <select id="category">
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Shopping</option>
+        <option>Education</option>
+        <option>Entertainment</option>
+        <option>Bills</option>
+    </select>
+
+    <select id="type">
+        <option value="Need">Need (Essential)</option>
+        <option value="Want">Want (Non-essential)</option>
+    </select>
+
+    <label>Expense Date</label>
+    <input type="date" id="expenseDate">
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3 id="balance">Balance: ₹0</h3>
+
+    <h3>Expense Records</h3>
+    <ul id="list"></ul>
+
+</section>
+
+
+<!-- SPENDING ANALYSIS -->
+
+<section class="box" id="analysis">
+
+    <h2>Spending Analysis</h2>
+
+    <p>Compare previous month and current month expenses.</p>
+
+    <button onclick="showAnalysis()">Analyze Expenses</button>
+
+    <div id="analysisResult"></div>
+
+</section>
+
+
+<!-- SAVINGS GOALS -->
+
+<section class="box" id="savings">
+
+    <h2>Smart Savings Goals</h2>
+
+    <input type="text" id="goal"
+    placeholder="Goal Name">
+
+    <input type="number" id="target"
+    placeholder="Target Amount">
+
+    <label>Target Date</label>
+    <input type="date" id="date">
+
+    <button onclick="addGoal()">Create Goal</button>
+
+    <hr>
+
+    <h3>Add Savings Amount</h3>
+
+    <input type="number" id="savingAmount"
+    placeholder="Enter Amount to Save">
+
+    <button onclick="addSaving()">Add Money</button>
+
+    <div id="goalResult"></div>
+
+</section>
+
+
+<script>
+
+// VARIABLES
+
+let income = 0;
+let expenses = [];
+
+let categories = [
+    "Food", "Transport", "Shopping",
+    "Education", "Entertainment", "Bills"
+];
+
+document.getElementById("expenseDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+
+// SAVE INCOME
+
+function saveIncome() {
+
+    let value = Number(document.getElementById("income").value);
+
+    if(value < 0 || document.getElementById("income").value === "") {
+        alert("Enter valid income");
+        return;
+    }
+
+    income = value;
+    showBalance();
+}
+
+
+// ADD EXPENSE
+
+function addExpense() {
+
+    let amount = Number(document.getElementById("amount").value);
+    let category = document.getElementById("category").value;
+    let type = document.getElementById("type").value;
+    let date = document.getElementById("expenseDate").value;
+
+    if(amount <= 0 || date === "") {
+        alert("Enter valid expense details");
+        return;
+    }
+
+    expenses.push({
+        amount: amount,
+        category: category,
+        type: type,
+        date: date
+    });
+
+    let item = document.createElement("li");
+
+    item.textContent = category + " - ₹" + amount +
+        " - " + type + " - " + date;
+
+    document.getElementById("list").appendChild(item);
+
+    document.getElementById("amount").value = "";
+
+    showBalance();
+}
+
+
+// SHOW BALANCE
+
+function showBalance() {
+
+    let total = 0;
+
+    for(let i = 0; i < expenses.length; i++) {
+        total += expenses[i].amount;
+    }
+
+    document.getElementById("balance").innerHTML =
+        "Balance: ₹" + (income - total);
+}
+
+
+// SPENDING ANALYSIS
+
+function showAnalysis() {
+
+    let today = new Date();
+
+    let currentMonth = today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0");
+
+    let previousDate = new Date(
+        today.getFullYear(), today.getMonth() - 1, 1
+    );
+
+    let previousMonth = previousDate.getFullYear() + "-" +
+        String(previousDate.getMonth() + 1).padStart(2, "0");
+
+    let need = 0;
+    let want = 0;
+    let oldTotal = 0;
+    let newTotal = 0;
+
+    let output = "<h3>Need and Want Analysis</h3>";
+
+    // CALCULATE NEED AND WANT
+
+    for(let i = 0; i < expenses.length; i++) {
+
+        let month = expenses[i].date.slice(0, 7);
+
+        if(month === currentMonth) {
+
+            if(expenses[i].type === "Need") {
+                need += expenses[i].amount;
+            }
+            else {
+                want += expenses[i].amount;
+            }
+
+            newTotal += expenses[i].amount;
+        }
+
+        if(month === previousMonth) {
+            oldTotal += expenses[i].amount;
+        }
+    }
+
+    output += "<div class='result'>";
+    output += "<p>Need Expenses: ₹" + need + "</p>";
+    output += "<p>Want Expenses: ₹" + want + "</p>";
+    output += "</div>";
+
+    // MONTHLY COMPARISON
+
+    output += "<h3>Monthly Comparison</h3>";
+
+    output += "<div class='result'>";
+    output += "<p>Previous Month: ₹" + oldTotal + "</p>";
+    output += "<p>Current Month: ₹" + newTotal + "</p>";
+
+    if(newTotal > oldTotal) {
+        output += "<p>Spending increased by ₹" +
+            (newTotal - oldTotal) + "</p>";
+    }
+    else {
+        output += "<p>Spending decreased by ₹" +
+            (oldTotal - newTotal) + "</p>";
+    }
+
+    output += "</div>";
+
+    // CATEGORY ANALYSIS
+
+    output += "<h3>Category-wise Analysis</h3>";
+
+    let highest = "";
+    let highestAmount = 0;
+
+    output += "<table>";
+    output += "<tr><th>Category</th>";
+    output += "<th>Previous Month</th>";
+    output += "<th>Current Month</th></tr>";
+
+    for(let i = 0; i < categories.length; i++) {
+
+        let oldAmount = 0;
+        let newAmount = 0;
+
+        for(let j = 0; j < expenses.length; j++) {
+
+            if(expenses[j].category === categories[i]) {
+
+                let month = expenses[j].date.slice(0, 7);
+
+                if(month === previousMonth) {
+                    oldAmount += expenses[j].amount;
+                }
+
+                if(month === currentMonth) {
+                    newAmount += expenses[j].amount;
+                }
+            }
+        }
+
+        if(newAmount > highestAmount) {
+            highestAmount = newAmount;
+            highest = categories[i];
+        }
+
+        output += "<tr><td>" + categories[i] +
+            "</td><td>₹" + oldAmount +
+            "</td><td>₹" + newAmount + "</td></tr>";
+    }
+
+    output += "</table>";
+
+    if(highestAmount > 0) {
+        output += "<h3>Highest Spending Category: " +
+            highest + " - ₹" + highestAmount + "</h3>";
+    }
+    else {
+        output += "<p>No expenses recorded this month.</p>";
+    }
+
+    document.getElementById("analysisResult").innerHTML = output;
+}
+
+
+// SAVINGS GOALS
+
+
+let goalName = "";
+let targetAmount = 0;
+let totalSaved = 0;
+let targetDate = "";
+
+
+// CREATE GOAL
+
+function addGoal() {
+
+    goalName = document.getElementById("goal").value;
+    targetAmount = Number(document.getElementById("target").value);
+    targetDate = document.getElementById("date").value;
+
+    if(goalName === "" || targetAmount <= 0 || targetDate === "") {
+        alert("Enter valid goal details");
+        return;
+    }
+
+    totalSaved = 0;
+
+    showGoal();
+}
+
+
+// ADD SAVING AMOUNT
+
+function addSaving() {
+
+    let amount = Number(document.getElementById("savingAmount").value);
+
+    if(goalName === "") {
+        alert("Create a goal first");
+        return;
+    }
+
+    if(amount <= 0) {
+        alert("Enter a valid saving amount");
+        return;
+    }
+
+    totalSaved = totalSaved + amount;
+
+    document.getElementById("savingAmount").value = "";
+
+    showGoal();
+}
+
+
+// DISPLAY GOAL PROGRESS
+
+function showGoal() {
+
+    let percentage = Math.min(
+        (totalSaved / targetAmount) * 100, 100
+    );
+
+    let remaining = Math.max(targetAmount - totalSaved, 0);
+
+    document.getElementById("goalResult").innerHTML =
+
+        "<h3>" + goalName + "</h3>" +
+
+        "<p>Target Amount: ₹" + targetAmount + "</p>" +
+
+        "<p>Total Saved: ₹" + totalSaved + "</p>" +
+
+        "<p>Remaining Amount: ₹" + remaining + "</p>" +
+
+        "<p>Target Date: " + targetDate + "</p>" +
+
+        "<progress value='" + percentage +
+        "' max='100'></progress>" +
+
+        "<p>Progress: " + percentage.toFixed(1) + "%</p>";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FundFlow - Financial Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* Element Selector */
+        body {
+            background: linear-gradient(135deg, #f8fcff, #eef7ff);
+            font-family: 'Poppins', sans-serif;
+            color: #172b4d;
+        }
+
+        /* Universal Selector */
+        * {
+            margin: 5px;
+        }
+
+        /* ID Selector */
+        #heading {
+            color: white;
+            text-align: center;
+            background: linear-gradient(135deg, #1261a0, #7b4bc4);
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Class Selector */
+        .para {
+            color: #526b82;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* Group Selector */
+        h2, h3 {
+            color: #173f63;
+        }
+
+        h2 {
+            border-bottom: 2px solid #d9e5f0;
+            padding-bottom: 10px;
+        }
+
+        /* Hover */
+        button:hover {
+            background-color: #7b4bc4;
+            color: white;
+        }
+
+        /* Box Model */
+        .box {
+            background-color: #e9ddff;
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #cbb8eb;
+            border-radius: 12px;
+            margin: 20px auto;
+        }
+
+        /* Flexbox */
+        .flex {
+            display: flex;
+            gap: 10px;
+        }
+
+        .item {
+            background-color: #d9f5ff;
+            padding: 20px;
+            border: 1px solid #a9d9f0;
+            border-radius: 10px;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid div {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #d5e5f2;
+            border-radius: 10px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 90%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #b9d0e3;
+            border-radius: 6px;
+            background-color: #fafcff;
+        }
+
+        button {
+            padding: 14px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1261a0, #7b4bc4);
+            color: white;
+            border: none;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">FUNDFLOW: KNOW YOUR MONEY</h1>
+
+    <p class="para">
+        Manage your income, track your expenses
+        and achieve your financial goals.
+    </p>
+
+    <h2>Module 1: Income & Expense Entry</h2>
+
+    <p class="para">
+        Enter your monthly financial details
+        and transaction records below.
+    </p>
+
+    <form>
+
+        <!-- Grid Layout for Inputs -->
+        <div class="grid">
+
+            <div>
+                <label for="salary">
+                    Monthly Salary / Income:
+                </label><br>
+
+                <input type="number" id="salary"
+                name="salary" placeholder="Enter salary">
+            </div>
+
+            <div>
+                <label for="category">
+                    Expense Category:
+                </label><br>
+
+                <select id="category" name="category">
+                    <option value="food">Food & Groceries</option>
+                    <option value="transport">Transport</option>
+                    <option value="utilities">Utilities & Bills</option>
+                    <option value="entertainment">Entertainment</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="amount">
+                    Expense Amount:
+                </label><br>
+
+                <input type="number" id="amount"
+                name="amount" placeholder="Enter amount">
+            </div>
+
+            <div>
+                <label for="edate">
+                    Expense Date & Time:
+                </label><br>
+
+                <input type="date" id="edate"
+                name="edate">
+            </div>
+
+        </div>
+
+        <h2>Module 2: Expense Classification</h2>
+
+        <!-- Flexbox Layout for Needs vs Wants -->
+        <div class="flex">
+
+            <div class="item">
+                <input type="radio" id="need"
+                name="type" value="Need">
+
+                <label for="need">
+                    Need (Essential)
+                </label>
+            </div>
+
+            <div class="item">
+                <input type="radio" id="want"
+                name="type" value="Want">
+
+                <label for="want">
+                    Want (Discretionary)
+                </label>
+            </div>
+
+        </div>
+
+        <h2>Module 3: Smart Savings Goals</h2>
+
+        <!-- Box Model Layout for Goal Creation -->
+        <div class="box">
+
+            <label for="gname">
+                Goal Name / Type:
+            </label><br>
+
+            <input type="text" id="gname"
+            name="gname" placeholder="e.g., New Laptop">
+
+            <br><br>
+
+            <label for="target">
+                Target Amount:
+            </label><br>
+
+            <input type="number" id="target"
+            name="target" placeholder="Enter target amount">
+
+            <br><br>
+
+            <label for="tdate">
+                Target Date / Period:
+            </label><br>
+
+            <input type="date" id="tdate"
+            name="tdate">
+
+        </div>
+
+        <center>
+            <button type="submit">
+                Calculate & Save Data
+            </button>
+        </center>
+
+    </form>
+
+<script>
+    // Get the form
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        // Get values from the form
+        let salary = document.getElementById("salary").value;
+        let category = document.getElementById("category").value;
+        let amount = document.getElementById("amount").value;
+        let date = document.getElementById("edate").value;
+
+        let type = document.querySelector(
+            'input[name="type"]:checked'
+        );
+
+        let goal = document.getElementById("gname").value;
+        let target = document.getElementById("target").value;
+        let targetDate = document.getElementById("tdate").value;
+
+        // Store all data in an object
+        let data = {
+            salary: salary,
+            category: category,
+            amount: amount,
+            date: date,
+            type: type ? type.value : "",
+            goal: goal,
+            target: target,
+            targetDate: targetDate
+        };
+
+        // Save data in Local Storage
+        localStorage.setItem("fundflowData", JSON.stringify(data));
+
+        alert("Data saved successfully!");
+    });
+</script>
+
+</body>
+</html>
